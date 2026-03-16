@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 Mandalay Earthquake Analysis Report</title>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2c5282;
+            --accent: #e53e3e;
+            --bg: #f7fafc;
+            --card: #ffffff;
+            --text: #2d3748;
+            --text-light: #718096;
+            --border: #e2e8f0;
+            --code-bg: #edf2f7;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            line-height: 1.7;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+        .hero h1 {
+            font-size: 2.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        .hero .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 1.5rem;
+        }
+        .hero .meta {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            font-size: 0.95rem;
+            opacity: 0.85;
+        }
+        .hero .meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+
+        /* Navigation */
+        nav {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 0 1rem;
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        nav a {
+            display: inline-block;
+            padding: 0.8rem 1rem;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        nav a:hover, nav a.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Layout */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 3rem 0;
+        }
+        section + section {
+            border-top: 1px solid var(--border);
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            padding-bottom: 0.5rem;
+            border-bottom: 2px solid var(--accent);
+            display: inline-block;
+        }
+        h3 {
+            font-size: 1.3rem;
+            color: var(--secondary);
+            margin: 1.8rem 0 0.8rem;
+        }
+        h4 {
+            font-size: 1.05rem;
+            color: var(--text);
+            margin: 1.2rem 0 0.5rem;
+        }
+        p {
+            margin-bottom: 1rem;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+
+        /* Key stats */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1rem;
+            margin: 1.5rem 0;
+        }
+        .stat-card {
+            background: var(--card);
+            border-radius: 8px;
+            padding: 1.2rem;
+            text-align: center;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+            border-top: 3px solid var(--accent);
+        }
+        .stat-card .value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .stat-card .label {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 0.3rem;
+        }
+
+        /* Figures */
+        .figure {
+            margin: 2rem 0;
+            text-align: center;
+        }
+        .figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+        .figure figcaption {
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 0.8rem;
+            font-style: italic;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .figure-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        .figure-grid .figure {
+            margin: 0;
+        }
+
+        /* Tables */
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 1.5rem 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+            background: var(--card);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+        }
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 0.7rem 1rem;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        td {
+            padding: 0.6rem 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+        tr:hover {
+            background: #f0f4ff;
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Highlight boxes */
+        .highlight {
+            background: #fff5f5;
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.2rem;
+            margin: 1.5rem 0;
+            border-radius: 0 6px 6px 0;
+        }
+        .highlight.info {
+            background: #ebf8ff;
+            border-left-color: #3182ce;
+        }
+        .highlight.success {
+            background: #f0fff4;
+            border-left-color: #38a169;
+        }
+
+        /* Data sources */
+        .source-list {
+            list-style: none;
+            padding: 0;
+        }
+        .source-list li {
+            padding: 0.8rem 0;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+        .source-list li:last-child {
+            border-bottom: none;
+        }
+        .source-tag {
+            background: var(--primary);
+            color: white;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            flex-shrink: 0;
+        }
+
+        code {
+            background: var(--code-bg);
+            padding: 0.15rem 0.4rem;
+            border-radius: 3px;
+            font-size: 0.88em;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--primary);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+            margin-top: 2rem;
+        }
+        footer a {
+            color: #90cdf4;
+        }
+        footer p {
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 1.6rem; }
+            .hero .meta { flex-direction: column; gap: 0.5rem; }
+            .stats-grid { grid-template-columns: repeat(2, 1fr); }
+            .figure-grid { grid-template-columns: 1fr; }
+            h2 { font-size: 1.4rem; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Hero -->
+<header class="hero">
+    <h1>2025 Mandalay Earthquake Analysis</h1>
+    <p class="subtitle">Geospatial and Seismological Analysis of the 28 March 2025 Mw 7.7 Myanmar Earthquake</p>
+    <div class="meta">
+        <span>Sagaing Fault, Mandalay Region</span>
+        <span>28 March 2025 06:20:52 UTC</span>
+        <span>Epicenter: 21.966&deg;N, 95.926&deg;E</span>
+        <span>Depth: 10 km</span>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav>
+    <a href="#overview">Overview</a>
+    <a href="#data">Data Sources</a>
+    <a href="#rupture">Rupture Analysis</a>
+    <a href="#seismicity">Seismicity</a>
+    <a href="#exposure">Exposure &amp; Impact</a>
+    <a href="#ground-motion">Ground Motion</a>
+    <a href="#hazard">Multi-Hazard</a>
+    <a href="#conclusions">Conclusions</a>
+    <a href="#methods">Methods</a>
+</nav>
+
+<div class="container">
+
+<!-- 1. Overview -->
+<section id="overview">
+    <h2>Overview</h2>
+    <p>
+        On 28 March 2025 at 06:20:52 UTC, a devastating Mw 7.7 earthquake struck the Mandalay Region of
+        Myanmar along the Sagaing Fault (USGS Event ID: <code>us7000pn9s</code>). The Sagaing Fault is a
+        major right-lateral strike-slip fault system that forms the boundary between the Burma Plate and the
+        Sunda Plate, extending approximately 1,400 km through central Myanmar. This event represents one of
+        the largest instrumentally recorded earthquakes on the Sagaing Fault.
+    </p>
+    <p>
+        This report presents a comprehensive analysis integrating three primary data sources: the USGS
+        earthquake catalog for seismicity data, MIMU GeoNode for Myanmar administrative and infrastructure
+        GIS data, and Mendeley Data for satellite-derived surface rupture and offset measurements. The
+        analysis covers rupture characterization, aftershock patterns, exposure assessment, ground motion
+        prediction, and multi-hazard evaluation.
+    </p>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="value">Mw 7.7</div>
+            <div class="label">Magnitude (USGS)</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">10 km</div>
+            <div class="label">Focal Depth</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">~122 km</div>
+            <div class="label">Mapped Surface Rupture</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">2.68 m</div>
+            <div class="label">Mean Lateral Offset</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">109</div>
+            <div class="label">Aftershocks Recorded</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">549 km</div>
+            <div class="label">Along-Strike Aftershock Zone</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">14 / 15</div>
+            <div class="label">States/Regions Severely Affected</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">5.57 m</div>
+            <div class="label">Maximum Offset Observed</div>
+        </div>
+    </div>
+</section>
+
+<!-- 2. Data Sources -->
+<section id="data">
+    <h2>Data Sources</h2>
+    <div class="card">
+        <ul class="source-list">
+            <li>
+                <span class="source-tag">USGS</span>
+                <div>
+                    <strong>USGS Earthquake Catalog</strong> &mdash; Mainshock parameters, aftershock catalog
+                    (109 events, M &ge; 2.5, March 2025&ndash;present), and historical seismicity
+                    (481 events, M &ge; 4.0, 2005&ndash;2025) accessed via the FDSN Event Web Service API.
+                </div>
+            </li>
+            <li>
+                <span class="source-tag">MIMU</span>
+                <div>
+                    <strong>Myanmar Information Management Unit (MIMU) GeoNode</strong> &mdash; Administrative
+                    boundaries at four levels (national, state/region, district, township), plus infrastructure
+                    layers including roads, railways, rivers, towns, health facilities, bridges, schools, and
+                    land use. Accessed via WFS (Web Feature Service).
+                </div>
+            </li>
+            <li>
+                <span class="source-tag">Mendeley</span>
+                <div>
+                    <strong>Mendeley Data (doi:10.17632/gvxht9gh92.3)</strong> &mdash; Satellite-derived
+                    surface rupture traces (1,289 line segments) and offset measurements (540 points) mapped
+                    from high-resolution commercial optical satellite imagery (Beijing-3, Pleiades, others).
+                </div>
+            </li>
+            <li>
+                <span class="source-tag">Fault</span>
+                <div>
+                    <strong>Sagaing Fault Trace</strong> &mdash; Digitized fault geometry with 75 line
+                    segments spanning from ~16.5&deg;N to ~26.8&deg;N in GeoJSON format (EPSG:4326).
+                </div>
+            </li>
+        </ul>
+    </div>
+</section>
+
+<!-- 3. Rupture Analysis -->
+<section id="rupture">
+    <h2>Surface Rupture Analysis</h2>
+    <p>
+        The surface rupture analysis utilizes satellite-derived rupture traces and offset measurements
+        from the Mendeley dataset. A total of 1,289 line segments representing the mapped surface rupture
+        were analyzed for geometry, orientation, and along-strike variation. Additionally, 540 offset
+        measurement points provide quantitative displacement data.
+    </p>
+
+    <h3>Rupture Trace Mapping</h3>
+    <p>
+        The mapped rupture trace extends approximately 122 km in cumulative length, spanning a
+        419 km end-to-end distance along the Sagaing Fault from approximately 18.7&deg;N to
+        22.5&deg;N. The rupture predominantly follows a near-N&ndash;S orientation consistent
+        with the known strike of the Sagaing Fault.
+    </p>
+
+    <figure class="figure">
+        <img src="figures/rupture_map.png" alt="Surface rupture map">
+        <figcaption>
+            <strong>Figure 1.</strong> Mapped surface rupture traces (red) along the Sagaing Fault overlaid
+            on Myanmar administrative boundaries, with offset measurement points shown. The Mw 7.7 epicenter
+            is indicated by the red star.
+        </figcaption>
+    </figure>
+
+    <h3>Along-Strike Displacement Profile</h3>
+    <p>
+        The along-strike profile reveals the spatial distribution of lateral offset along the
+        rupture. Peak offsets occur near the central portion of the rupture, with the maximum
+        measured offset of 5.57 m. The mean offset across all 540 measurements is 2.68 m (median: 2.54 m,
+        standard deviation: 0.98 m).
+    </p>
+
+    <figure class="figure">
+        <img src="figures/along_strike_profile.png" alt="Along-strike displacement profile">
+        <figcaption>
+            <strong>Figure 2.</strong> Along-strike displacement profile showing lateral offset measurements
+            as a function of distance along the Sagaing Fault. Upper panel shows individual measurements
+            with a LOWESS trend; lower panel shows measurement density.
+        </figcaption>
+    </figure>
+
+    <h3>Offset Statistics</h3>
+    <div class="table-wrapper">
+        <table>
+            <tr><th>Statistic</th><th>Value</th></tr>
+            <tr><td>Number of measurements</td><td>540</td></tr>
+            <tr><td>Mean offset</td><td>2.68 m</td></tr>
+            <tr><td>Median offset</td><td>2.54 m</td></tr>
+            <tr><td>Standard deviation</td><td>0.98 m</td></tr>
+            <tr><td>Minimum offset</td><td>0.81 m</td></tr>
+            <tr><td>Maximum offset</td><td>5.57 m</td></tr>
+            <tr><td>25th percentile</td><td>1.97 m</td></tr>
+            <tr><td>75th percentile</td><td>3.28 m</td></tr>
+        </table>
+    </div>
+
+    <div class="figure-grid">
+        <figure class="figure">
+            <img src="figures/offset_histogram.png" alt="Offset histogram">
+            <figcaption>
+                <strong>Figure 3.</strong> Distribution of lateral offset measurements. Left panel: overall
+                histogram; right panel: breakdown by satellite imagery source.
+            </figcaption>
+        </figure>
+        <figure class="figure">
+            <img src="figures/offset_vs_latitude.png" alt="Offset vs latitude">
+            <figcaption>
+                <strong>Figure 4.</strong> Lateral offset plotted against latitude, showing the spatial
+                variation of displacement along the fault strike.
+            </figcaption>
+        </figure>
+    </div>
+
+    <h3>Fault Strike Analysis</h3>
+    <p>
+        Rose diagram analysis of rupture segment orientations reveals a predominant N&ndash;S strike direction,
+        consistent with the overall trend of the Sagaing Fault. Strike variation along the fault shows
+        subtle changes related to local fault geometry.
+    </p>
+
+    <div class="figure-grid">
+        <figure class="figure">
+            <img src="figures/rupture_rose_diagram.png" alt="Rose diagram">
+            <figcaption>
+                <strong>Figure 5.</strong> Rose diagram showing the bidirectional distribution of rupture
+                segment strike orientations (circular statistics).
+            </figcaption>
+        </figure>
+        <figure class="figure">
+            <img src="figures/rupture_strike_variation.png" alt="Strike variation">
+            <figcaption>
+                <strong>Figure 6.</strong> Along-strike variation of fault strike, showing how the rupture
+                orientation changes with latitude.
+            </figcaption>
+        </figure>
+    </div>
+
+    <h3>Rupture Segments by Latitude Band</h3>
+    <div class="table-wrapper">
+        <table>
+            <tr><th>Latitude Band</th><th>Segments</th><th>Total Length (km)</th><th>Mean Strike (&deg;)</th></tr>
+            <tr><td>18.5&deg;&ndash;19.0&deg;N</td><td>23</td><td>3.84</td><td>171.8</td></tr>
+            <tr><td>19.0&deg;&ndash;19.5&deg;N</td><td>54</td><td>6.19</td><td>171.2</td></tr>
+            <tr><td>19.5&deg;&ndash;20.0&deg;N</td><td>149</td><td>16.33</td><td>178.1</td></tr>
+            <tr><td>20.0&deg;&ndash;20.5&deg;N</td><td>34</td><td>2.84</td><td>179.2</td></tr>
+            <tr><td>20.5&deg;&ndash;21.0&deg;N</td><td>252</td><td>28.71</td><td>180.2</td></tr>
+            <tr><td>21.0&deg;&ndash;21.5&deg;N</td><td>143</td><td>13.33</td><td>180.1</td></tr>
+            <tr><td>21.5&deg;&ndash;22.0&deg;N</td><td>272</td><td>16.79</td><td>182.4</td></tr>
+            <tr><td>22.0&deg;&ndash;22.5&deg;N</td><td>362</td><td>34.12</td><td>183.6</td></tr>
+        </table>
+    </div>
+</section>
+
+<!-- 4. Seismicity Analysis -->
+<section id="seismicity">
+    <h2>Seismicity &amp; Aftershock Analysis</h2>
+    <p>
+        The seismicity analysis examines the spatial distribution, temporal evolution, and statistical
+        properties of the aftershock sequence, along with comparisons to the 20-year historical
+        seismicity record (2005&ndash;2025).
+    </p>
+
+    <h3>Aftershock Distribution</h3>
+    <p>
+        A total of 109 aftershocks (M &ge; 3.4) were recorded through January 2026, distributed over a
+        549 km along-strike zone. The largest aftershock was Mw 6.7, occurring approximately 30 km south
+        of the mainshock epicenter within minutes of the mainshock. DBSCAN spatial clustering identified
+        4 distinct aftershock clusters concentrated along the ruptured portion of the Sagaing Fault.
+    </p>
+
+    <figure class="figure">
+        <img src="figures/aftershock_map.png" alt="Aftershock map">
+        <figcaption>
+            <strong>Figure 7.</strong> Spatial distribution of aftershocks (colored by magnitude) along the
+            Sagaing Fault. The mainshock epicenter is shown by the star. The Sagaing Fault trace and
+            surface rupture are overlaid on state/region boundaries.
+        </figcaption>
+    </figure>
+
+    <h3>Significant Aftershocks</h3>
+    <div class="table-wrapper">
+        <table>
+            <tr><th>Magnitude</th><th>Date (UTC)</th><th>Location</th><th>Depth (km)</th><th>Distance from Epicenter (km)</th></tr>
+            <tr><td><strong>Mw 7.7</strong></td><td>2025-03-28 06:20</td><td>Mandalay, Myanmar (Mainshock)</td><td>10.0</td><td>0</td></tr>
+            <tr><td>Mw 6.7</td><td>2025-03-28 06:32</td><td>Myanmar</td><td>10.0</td><td>30.1</td></tr>
+            <tr><td>Mw 5.3</td><td>2025-08-22 04:56</td><td>30 km SSW of Mawlaik</td><td>10.0</td><td>233.8</td></tr>
+            <tr><td>Mw 5.3</td><td>2025-04-13 02:24</td><td>41 km S of Kyaukse</td><td>10.0</td><td>83.3</td></tr>
+            <tr><td>Mw 5.2</td><td>2025-04-01</td><td>57 km ESE of Mawlaik</td><td>10.0</td><td>&mdash;</td></tr>
+            <tr><td>Mw 5.1</td><td>various</td><td>Multiple locations</td><td>10&ndash;72</td><td>various</td></tr>
+        </table>
+    </div>
+
+    <h3>Aftershock Clustering</h3>
+    <div class="figure-grid">
+        <figure class="figure">
+            <img src="figures/aftershock_clusters.png" alt="Aftershock clusters">
+            <figcaption>
+                <strong>Figure 8.</strong> DBSCAN spatial clustering of aftershocks, identifying 4 distinct
+                clusters along the fault with 54 noise points.
+            </figcaption>
+        </figure>
+        <figure class="figure">
+            <img src="figures/historical_comparison.png" alt="Historical comparison">
+            <figcaption>
+                <strong>Figure 9.</strong> Comparison of the 2025 aftershock sequence with 20 years of
+                historical seismicity (M &ge; 4.0, 2005&ndash;2025) along the Sagaing Fault.
+            </figcaption>
+        </figure>
+    </div>
+
+    <h3>Modified Omori Law</h3>
+    <p>
+        The temporal decay of aftershock rates follows the Modified Omori Law:
+        <em>n(t) = K / (t + c)<sup>p</sup></em>, where <em>n(t)</em> is the rate of aftershocks
+        at time <em>t</em> after the mainshock. The fitted parameters are:
+    </p>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="value">1.05</div>
+            <div class="label">p-value (decay exponent)</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">6.99</div>
+            <div class="label">K (productivity)</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">0.001</div>
+            <div class="label">c (time offset, days)</div>
+        </div>
+    </div>
+
+    <div class="highlight info">
+        The p-value of 1.05 is very close to the canonical value of 1.0, indicating a typical
+        tectonic aftershock decay rate. This is consistent with well-characterized strike-slip
+        earthquake sequences globally.
+    </div>
+
+    <figure class="figure">
+        <img src="figures/omori_decay.png" alt="Omori decay">
+        <figcaption>
+            <strong>Figure 10.</strong> Modified Omori law fit to the aftershock rate decay. The observed
+            cumulative event counts (blue) are compared with the model prediction (red dashed).
+        </figcaption>
+    </figure>
+
+    <h3>Gutenberg-Richter Frequency-Magnitude Relation</h3>
+    <p>
+        The frequency-magnitude distribution follows the Gutenberg-Richter relation:
+        <em>log<sub>10</sub>(N) = a &minus; b&middot;M</em>, where <em>N</em> is the cumulative
+        number of events above magnitude <em>M</em>.
+    </p>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="value">0.45</div>
+            <div class="label">b-value</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">3.19</div>
+            <div class="label">a-value</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">4.5</div>
+            <div class="label">Magnitude of Completeness (Mc)</div>
+        </div>
+    </div>
+
+    <div class="highlight">
+        The b-value of 0.45 is notably below the global average of ~1.0. Low b-values are characteristic
+        of high-stress environments and mainshock-dominated sequences where the stress drop from the
+        main event is large relative to the remaining stress budget for aftershock generation.
+    </div>
+
+    <figure class="figure">
+        <img src="figures/gutenberg_richter.png" alt="Gutenberg-Richter">
+        <figcaption>
+            <strong>Figure 11.</strong> Gutenberg-Richter frequency-magnitude distribution. The magnitude
+            of completeness Mc = 4.5 is indicated by the dashed line, with the linear fit shown for M &ge; Mc.
+        </figcaption>
+    </figure>
+
+    <h3>Depth Distribution &amp; Space-Time Analysis</h3>
+    <div class="figure-grid">
+        <figure class="figure">
+            <img src="figures/depth_cross_sections.png" alt="Depth cross sections">
+            <figcaption>
+                <strong>Figure 12.</strong> Depth cross-sections of aftershocks showing the vertical
+                distribution along and perpendicular to the fault strike.
+            </figcaption>
+        </figure>
+        <figure class="figure">
+            <img src="figures/spacetime_diagram.png" alt="Space-time diagram">
+            <figcaption>
+                <strong>Figure 13.</strong> Space-time diagram of aftershocks, showing along-strike
+                migration patterns over time.
+            </figcaption>
+        </figure>
+    </div>
+
+    <figure class="figure">
+        <img src="figures/cumulative_events.png" alt="Cumulative events">
+        <figcaption>
+            <strong>Figure 14.</strong> Cumulative aftershock count over time, showing the rapid initial
+            accumulation followed by gradual decay.
+        </figcaption>
+    </figure>
+
+    <div class="table-wrapper">
+        <table>
+            <tr><th>Statistic</th><th>Value</th></tr>
+            <tr><td>Total aftershocks</td><td>109</td></tr>
+            <tr><td>Magnitude range</td><td>3.4 &ndash; 7.7</td></tr>
+            <tr><td>Mean magnitude</td><td>4.49</td></tr>
+            <tr><td>Depth range</td><td>4.5 &ndash; 141.5 km</td></tr>
+            <tr><td>Mean depth</td><td>27.5 km</td></tr>
+            <tr><td>M &ge; 5 events</td><td>10</td></tr>
+            <tr><td>M &ge; 4 events</td><td>104</td></tr>
+            <tr><td>DBSCAN clusters</td><td>4</td></tr>
+            <tr><td>Time span</td><td>~334 days</td></tr>
+        </table>
+    </div>
+</section>
+
+<!-- 5. Exposure Assessment -->
+<section id="exposure">
+    <h2>Exposure &amp; Impact Assessment</h2>
+    <p>
+        The exposure assessment estimates shaking intensity using an Intensity Prediction Equation (IPE)
+        based on Allen et al. (2012) for active crustal regions, identifies affected administrative units
+        at multiple levels, and performs rupture proximity analysis.
+    </p>
+
+    <h3>Estimated Shaking Intensity (MMI)</h3>
+    <p>
+        Modified Mercalli Intensity (MMI) was estimated on a 0.05&deg; grid using the distance from
+        the surface rupture trace (Joyner-Boore distance) as the primary distance metric. The estimated
+        MMI values range from 9.1 to 12.0 across the study area, reflecting the extremely strong shaking
+        produced by this shallow, large-magnitude event.
+    </p>
+
+    <figure class="figure">
+        <img src="figures/intensity_map.png" alt="Intensity map">
+        <figcaption>
+            <strong>Figure 15.</strong> Estimated Modified Mercalli Intensity (MMI) contour map, showing the
+            spatial distribution of predicted shaking across Myanmar. The Sagaing Fault trace, surface
+            rupture, and epicenter are overlaid.
+        </figcaption>
+    </figure>
+
+    <h3>Administrative Impact Assessment</h3>
+    <p>
+        Impact levels were classified based on the maximum estimated MMI within each administrative unit:
+        <strong>Severe</strong> (MMI &ge; 8), <strong>Heavy</strong> (MMI 7&ndash;8),
+        <strong>Moderate</strong> (MMI 6&ndash;7), and <strong>Light</strong> (MMI &lt; 6).
+    </p>
+
+    <div class="table-wrapper">
+        <table>
+            <tr><th>State/Region</th><th>Pcode</th><th>Distance to Epicenter (km)</th><th>Distance to Rupture (km)</th><th>Rupture Passes Through</th><th>Max MMI</th><th>Impact Level</th></tr>
+            <tr><td>Mandalay</td><td>MMR010</td><td>46</td><td>0</td><td>Yes</td><td>12.0</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Nay Pyi Taw</td><td>MMR018</td><td>236</td><td>0</td><td>Yes</td><td>12.0</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Sagaing</td><td>MMR005</td><td>252</td><td>0</td><td>Yes</td><td>12.0</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Bago</td><td>MMR111</td><td>405</td><td>0</td><td>Yes</td><td>12.0</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Shan</td><td>MMR222</td><td>229</td><td>20</td><td>No</td><td>12.0</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Magway</td><td>MMR009</td><td>201</td><td>32</td><td>No</td><td>11.5</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Kayin</td><td>MMR003</td><td>568</td><td>20</td><td>No</td><td>11.9</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Ayeyarwady</td><td>MMR017</td><td>569</td><td>117</td><td>No</td><td>10.7</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Kayah</td><td>MMR002</td><td>338</td><td>63</td><td>No</td><td>10.5</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Yangon</td><td>MMR013</td><td>555</td><td>107</td><td>No</td><td>10.0</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Rakhine</td><td>MMR012</td><td>338</td><td>168</td><td>No</td><td>9.9</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Mon</td><td>MMR011</td><td>638</td><td>137</td><td>No</td><td>9.9</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Chin</td><td>MMR004</td><td>250</td><td>207</td><td>No</td><td>9.5</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Kachin</td><td>MMR001</td><td>478</td><td>166</td><td>No</td><td>8.4</td><td style="color:#d73027;font-weight:bold">Severe</td></tr>
+            <tr><td>Tanintharyi</td><td>MMR006</td><td>1,072</td><td>439</td><td>No</td><td>6.8</td><td style="color:#fc8d59;font-weight:bold">Moderate</td></tr>
+        </table>
+    </div>
+
+    <div class="highlight">
+        14 of 15 states/regions are classified as "Severe" impact (MMI &ge; 8). Four states/regions
+        (Mandalay, Nay Pyi Taw, Sagaing, and Bago) have the surface rupture passing directly through them.
+        Only Tanintharyi Region (at 1,072 km distance) is classified as "Moderate."
+    </div>
+
+    <div class="figure-grid">
+        <figure class="figure">
+            <img src="figures/impact_zonation_admin1.png" alt="Impact zonation admin1">
+            <figcaption>
+                <strong>Figure 16.</strong> Impact zonation at the state/region (Admin Level 1) level,
+                colored by impact classification.
+            </figcaption>
+        </figure>
+        <figure class="figure">
+            <img src="figures/impact_zonation_admin2.png" alt="Impact zonation admin2">
+            <figcaption>
+                <strong>Figure 17.</strong> Impact zonation at the district (Admin Level 2) level.
+            </figcaption>
+        </figure>
+    </div>
+
+    <figure class="figure">
+        <img src="figures/affected_regions_bar.png" alt="Affected regions bar chart">
+        <figcaption>
+            <strong>Figure 18.</strong> Number of administrative units affected at each impact level,
+            broken down by admin level (state/region, district, township).
+        </figcaption>
+    </figure>
+
+    <h3>Rupture Buffer Analysis</h3>
+    <p>
+        Buffer analysis around the surface rupture trace quantifies the number of administrative units
+        at varying proximity distances:
+    </p>
+    <div class="table-wrapper">
+        <table>
+            <tr><th>Buffer Distance</th><th>States/Regions</th><th>Districts</th><th>Townships</th></tr>
+            <tr><td>1 km</td><td>4</td><td>10</td><td>24</td></tr>
+            <tr><td>5 km</td><td>4</td><td>11</td><td>28</td></tr>
+            <tr><td>10 km</td><td>4</td><td>11</td><td>34</td></tr>
+            <tr><td>25 km</td><td>6</td><td>13</td><td>40</td></tr>
+            <tr><td>50 km</td><td>7</td><td>23</td><td>62</td></tr>
+        </table>
+    </div>
+</section>
+
+<!-- 6. Ground Motion -->
+<section id="ground-motion">
+    <h2>Ground Motion &amp; Spatial Correlation</h2>
+    <p>
+        Ground motion analysis uses the simplified Boore-Atkinson (2008) NGA ground motion prediction
+        equation (GMPE) for Peak Ground Acceleration (PGA) and the Worden et al. (2012) PGA-to-MMI
+        conversion to predict the spatial distribution of shaking. Aftershock density is mapped using
+        kernel density estimation (KDE), and fault-perpendicular transect profiles characterize the
+        cross-fault distribution of seismicity.
+    </p>
+
+    <h3>Predicted PGA Contour Map</h3>
+    <figure class="figure">
+        <img src="figures/pga_contour_map.png" alt="PGA contour map">
+        <figcaption>
+            <strong>Figure 19.</strong> Predicted Peak Ground Acceleration (PGA) contour map based on the
+            Boore-Atkinson (2008) GMPE. PGA values are highest along the surface rupture and decay with
+            distance. The Sagaing Fault trace is shown in dark gray.
+        </figcaption>
+    </figure>
+
+    <h3>Distance Decay Curves</h3>
+    <figure class="figure">
+        <img src="figures/distance_decay.png" alt="Distance decay curves">
+        <figcaption>
+            <strong>Figure 20.</strong> Ground motion attenuation with distance. Left: PGA decay on
+            log-log scale with damage thresholds. Right: Estimated MMI decay with distance, with
+            standard MMI levels annotated.
+        </figcaption>
+    </figure>
+
+    <h3>Aftershock Density</h3>
+    <figure class="figure">
+        <img src="figures/aftershock_density.png" alt="Aftershock density">
+        <figcaption>
+            <strong>Figure 21.</strong> Aftershock density heatmap (Gaussian KDE) showing the spatial
+            concentration of seismicity along the Sagaing Fault. The surface rupture trace is shown
+            in cyan, with the Sagaing Fault in dark gray.
+        </figcaption>
+    </figure>
+
+    <h3>Fault-Perpendicular Transects</h3>
+    <figure class="figure">
+        <img src="figures/perpendicular_transects.png" alt="Perpendicular transects">
+        <figcaption>
+            <strong>Figure 22.</strong> Fault-perpendicular aftershock distribution profiles at eight
+            latitude transects. Histograms show the number of aftershocks as a function of perpendicular
+            distance from the rupture, revealing the cross-fault width of the aftershock zone.
+        </figcaption>
+    </figure>
+</section>
+
+<!-- 7. Multi-Hazard Assessment -->
+<section id="hazard">
+    <h2>Multi-Hazard &amp; Cascading Risk Assessment</h2>
+    <p>
+        The multi-hazard assessment evaluates secondary and cascading hazards associated with the
+        earthquake, including static Coulomb stress transfer, seismic gap identification, simplified
+        liquefaction susceptibility, and cascading event analysis.
+    </p>
+
+    <h3>Coulomb Stress Change</h3>
+    <p>
+        A simplified Coulomb failure stress change (&Delta;CFS) model was computed using an analytical
+        approximation for a vertical strike-slip fault with the following parameters: fault length 480 km,
+        seismogenic depth 15 km, shear modulus 30 GPa, and friction coefficient 0.4.
+    </p>
+
+    <figure class="figure">
+        <img src="figures/coulomb_stress_map.png" alt="Coulomb stress change map">
+        <figcaption>
+            <strong>Figure 23.</strong> Simplified Coulomb stress change (&Delta;CFS) map. Red areas indicate
+            stress increase (higher future hazard); blue areas are stress shadows (reduced hazard). The
+            characteristic four-lobed pattern of a strike-slip earthquake is visible, with positive stress
+            loading at the northern and southern tips of the rupture.
+        </figcaption>
+    </figure>
+
+    <div class="highlight">
+        Adjacent fault segments north of Mandalay and south toward the Gulf of Martaban show positive
+        Coulomb stress loading, suggesting elevated hazard for future earthquakes on those unruptured
+        portions of the Sagaing Fault.
+    </div>
+
+    <h3>Seismic Gap Analysis</h3>
+    <p>
+        The Sagaing Fault was divided into 75 segments based on the digitized fault trace geometry.
+        Each segment was classified based on its latitude overlap with the 2025 rupture zone
+        (18.72&deg;&ndash;22.49&deg;N).
+    </p>
+
+    <figure class="figure">
+        <img src="figures/seismic_gaps.png" alt="Seismic gap map">
+        <figcaption>
+            <strong>Figure 24.</strong> Seismic gap analysis along the Sagaing Fault. Red segments ruptured
+            in 2025, orange segments partially ruptured, and blue segments remain unruptured.
+            Historical seismicity (M &ge; 4, 2005&ndash;2025) shown as light blue circles.
+        </figcaption>
+    </figure>
+
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="value">30</div>
+            <div class="label">Segments Ruptured (2025)</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">2</div>
+            <div class="label">Partially Ruptured</div>
+        </div>
+        <div class="stat-card">
+            <div class="value">43</div>
+            <div class="label">Unruptured Segments</div>
+        </div>
+    </div>
+
+    <div class="highlight">
+        The unruptured segments north of ~23&deg;N and south of ~18.7&deg;N represent potential seismic
+        gaps where future large earthquakes may occur. Combined with the positive Coulomb stress transfer
+        to these regions, these segments warrant enhanced monitoring and preparedness.
+    </div>
+
+    <h3>Liquefaction Susceptibility</h3>
+    <figure class="figure">
+        <img src="figures/liquefaction_susceptibility.png" alt="Liquefaction susceptibility">
+        <figcaption>
+            <strong>Figure 25.</strong> Simplified liquefaction susceptibility map based on distance from
+            the fault as a proxy for shaking intensity. Note: accurate assessment requires detailed
+            geological and geotechnical data (soil type, groundwater depth, SPT N-values).
+        </figcaption>
+    </figure>
+
+    <h3>Cascading Event Timeline</h3>
+    <figure class="figure">
+        <img src="figures/cascading_timeline.png" alt="Cascading timeline">
+        <figcaption>
+            <strong>Figure 26.</strong> Timeline of significant aftershocks (M &ge; 5) following the
+            mainshock, showing the temporal progression and magnitude evolution of the sequence.
+        </figcaption>
+    </figure>
+</section>
+
+<!-- 8. Conclusions -->
+<section id="conclusions">
+    <h2>Conclusions</h2>
+
+    <div class="card">
+        <h3>Key Findings</h3>
+        <ol style="padding-left: 1.5rem; line-height: 2;">
+            <li><strong>Rupture Extent:</strong> The 2025 Mw 7.7 earthquake produced extensive surface
+            rupture along the Sagaing Fault, with 1,289 mapped segments totaling ~122 km in cumulative
+            length and spanning 419 km end-to-end. Mean lateral offset was 2.68 m (max 5.57 m).</li>
+
+            <li><strong>Aftershock Pattern:</strong> The aftershock sequence (109 events, M3.4&ndash;7.7)
+            extended across a 549 km zone with 4 spatial clusters. The Modified Omori p-value of 1.05
+            indicates typical tectonic aftershock decay.</li>
+
+            <li><strong>Low b-value:</strong> The Gutenberg-Richter b-value of 0.45 is significantly
+            below the global average (~1.0), suggesting a high-stress, mainshock-dominated sequence
+            characteristic of major strike-slip events.</li>
+
+            <li><strong>Widespread Impact:</strong> 14 of 15 states/regions classified as "Severe"
+            impact (MMI &ge; 8). Four states/regions (Mandalay, Nay Pyi Taw, Sagaing, Bago) had
+            the surface rupture pass directly through them.</li>
+
+            <li><strong>Seismic Gaps:</strong> 43 fault segments remain unruptured, primarily north
+            of Mandalay and south toward the Gulf of Martaban. These represent potential locations for
+            future large earthquakes.</li>
+
+            <li><strong>Stress Transfer:</strong> Simplified Coulomb stress modeling indicates positive
+            stress loading on unruptured fault segments adjacent to the 2025 rupture, particularly at
+            the northern and southern termini.</li>
+        </ol>
+    </div>
+
+    <div class="card">
+        <h3>Limitations</h3>
+        <ul style="padding-left: 1.5rem; line-height: 2;">
+            <li>MMI estimates use a simplified IPE; site amplification effects (Vs30, basin depth)
+            are not modeled.</li>
+            <li>The Coulomb stress calculation is a first-order analytical approximation; proper
+            modeling requires specialized software (e.g., Coulomb 3.3) with detailed fault geometry.</li>
+            <li>Liquefaction susceptibility is based solely on distance from the fault; accurate
+            assessment requires geotechnical data.</li>
+            <li>Aftershock catalog completeness (Mc = 4.5) limits statistical analyses to larger events.</li>
+            <li>The PGA predictions use a simplified GMPE without site-specific corrections.</li>
+        </ul>
+    </div>
+
+    <div class="card">
+        <h3>Recommendations</h3>
+        <ul style="padding-left: 1.5rem; line-height: 2;">
+            <li>Enhanced seismic monitoring of the unruptured Sagaing Fault segments, especially those
+            receiving positive Coulomb stress transfer.</li>
+            <li>Detailed geotechnical investigations in areas proximal to the rupture for liquefaction
+            and ground failure hazard assessment.</li>
+            <li>Integration of InSAR and GPS geodetic data for refined slip distribution models.</li>
+            <li>Probabilistic seismic hazard assessment (PSHA) update incorporating the 2025 rupture
+            and revised fault slip rates.</li>
+            <li>Community preparedness programs focused on the identified seismic gaps.</li>
+        </ul>
+    </div>
+</section>
+
+<!-- 9. Methods -->
+<section id="methods">
+    <h2>Methods &amp; References</h2>
+
+    <h3>Analysis Pipeline</h3>
+    <div class="table-wrapper">
+        <table>
+            <tr><th>Step</th><th>Script</th><th>Analysis</th><th>Key Methods</th></tr>
+            <tr><td>01</td><td><code>01_fetch_usgs_data.py</code></td><td>USGS Data Acquisition</td><td>FDSN Event API, GeoJSON parsing</td></tr>
+            <tr><td>02</td><td><code>02_fetch_mimu_data.py</code></td><td>MIMU Data Acquisition</td><td>OGC WFS protocol, GeoPackage export</td></tr>
+            <tr><td>03</td><td><code>03_fetch_mendeley_data.py</code></td><td>Mendeley Data Acquisition</td><td>Dataset download, Esri Shapefile parsing</td></tr>
+            <tr><td>04</td><td><code>04_rupture_analysis.py</code></td><td>Surface Rupture Analysis</td><td>Geodesic length/strike, circular statistics, LOWESS smoothing</td></tr>
+            <tr><td>05</td><td><code>05_seismicity_analysis.py</code></td><td>Seismicity Analysis</td><td>DBSCAN clustering, Modified Omori Law, Gutenberg-Richter MLE</td></tr>
+            <tr><td>06</td><td><code>06_exposure_assessment.py</code></td><td>Exposure Assessment</td><td>Allen et al. (2012) IPE, spatial overlay, buffer analysis</td></tr>
+            <tr><td>07</td><td><code>07_spatial_correlation.py</code></td><td>Ground Motion Analysis</td><td>Boore-Atkinson (2008) GMPE, Worden et al. (2012) PGA-MMI, KDE</td></tr>
+            <tr><td>08</td><td><code>08_hazard_assessment.py</code></td><td>Multi-Hazard Assessment</td><td>Coulomb stress transfer, seismic gap classification</td></tr>
+        </table>
+    </div>
+
+    <h3>Key References</h3>
+    <div class="card">
+        <ul style="padding-left: 1.5rem; line-height: 2.2;">
+            <li>Allen, T.I., Wald, D.J., &amp; Worden, C.B. (2012). Intensity attenuation for active crustal regions. <em>Journal of Seismology</em>, 16(3), 409&ndash;433.</li>
+            <li>Boore, D.M. &amp; Atkinson, G.M. (2008). Ground-motion prediction equations for the average horizontal component of PGA, PGV, and 5%-damped PSA. <em>Earthquake Spectra</em>, 24(1), 99&ndash;138.</li>
+            <li>Worden, C.B., Gerstenberger, M.C., Rhoades, D.A., &amp; Wald, D.J. (2012). Probabilistic relationships between ground-motion parameters and Modified Mercalli Intensity in California. <em>BSSA</em>, 102(1), 204&ndash;221.</li>
+            <li>Utsu, T. (1961). A statistical study on the occurrence of aftershocks. <em>Geophysical Magazine</em>, 30, 521&ndash;605.</li>
+            <li>Gutenberg, B. &amp; Richter, C.F. (1944). Frequency of earthquakes in California. <em>BSSA</em>, 34(4), 185&ndash;188.</li>
+            <li>King, G.C.P., Stein, R.S., &amp; Lin, J. (1994). Static stress changes and the triggering of earthquakes. <em>BSSA</em>, 84(3), 935&ndash;953.</li>
+        </ul>
+    </div>
+
+    <h3>Software &amp; Tools</h3>
+    <p>
+        Python 3.13 with NumPy, Pandas, GeoPandas, Matplotlib, SciPy, Shapely, PyProj, and OWSLib.
+        Source code available at
+        <a href="https://github.com/geonet-myanmar/mandalay-quake-analysis">github.com/geonet-myanmar/mandalay-quake-analysis</a>.
+    </p>
+</section>
+
+</div>
+
+<footer>
+    <p><strong>2025 Mandalay Earthquake Analysis</strong></p>
+    <p>
+        Source code: <a href="https://github.com/geonet-myanmar/mandalay-quake-analysis">github.com/geonet-myanmar/mandalay-quake-analysis</a>
+    </p>
+    <p style="margin-top: 0.5rem; font-size: 0.85rem;">
+        Data: USGS Earthquake Hazards Program &bull; MIMU GeoNode &bull; Mendeley Data (doi:10.17632/gvxht9gh92.3)
+    </p>
+</footer>
+
+<script>
+// Smooth scroll for nav links
+document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+});
+
+// Highlight active nav link on scroll
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav a');
+window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(section => {
+        const top = section.offsetTop - 80;
+        if (window.scrollY >= top) {
+            current = section.getAttribute('id');
+        }
+    });
+    navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === '#' + current) {
+            link.classList.add('active');
+        }
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,32 @@
+# Data files (large, download via scripts)
+data/usgs/
+data/mimu/
+data/mendeley/
+!data/sagaing_fault.geojson
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+*.egg
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Virtual environments
+.venv/
+venv/
+env/

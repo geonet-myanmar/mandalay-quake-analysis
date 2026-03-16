@@ -1,0 +1,2 @@
+total_aftershocks,min_magnitude,max_magnitude,mean_magnitude,min_depth_km,max_depth_km,mean_depth_km,lat_min,lat_max,lon_min,lon_max,max_dist_from_epicenter_km,along_strike_extent_km,time_span_days,n_events_M5plus,n_events_M4plus
+109,3.4,7.7,4.489908256880733,4.465,141.521,27.478339449541284,18.4923,23.4869,94.0306,97.2973,406.125696361184,548.9863668495149,334.4381595023148,10,104
